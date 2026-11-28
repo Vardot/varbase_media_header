@@ -20,6 +20,9 @@ include:
       - "/includes/include.drupalci.workflows.yml"
 
 variables:
+  OPT_IN_TEST_NEXT_MAJOR: '1'
+  # Dependencies with no Drupal 12 release yet, let through on next major only.
+  _LENIENT_ALLOW_LIST: "advanced_text_formatter,blazy,crop,dropzonejs,dropzonejs_eb_widget,ds,ds_extras,entity_clone,field_group,focal_point,imageapi_optimize,imageapi_optimize_webp,imagemagick,length_indicator,maxlength,media_bulk_upload,media_entity_instagram,media_entity_twitter,media_library_edit,metatag,slick,slick_views,sophron,storybook,ui_icons,ui_patterns_ds-ui_patterns_ds,ui_patterns_field_group-ui_patterns_field_group,views_bulk_edit,views_bulk_operations,views_infinite_scroll,webp"
   # PHP 8.5 for the drupalci job images (the template default is PHP 8.3).
   _TARGET_PHP: "8.5"
   COMPOSER_FLAGS: "--no-strict-lock"
