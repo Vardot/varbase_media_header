@@ -156,6 +156,12 @@ composer:
     - composer config --no-plugins allow-plugins.vardot/varbase-patches true || true
     - composer require --no-update vardot/varbase-patches:~10.1.0
 
+# The next major variant does not inherit the composer job before_script, and
+# without it the build refuses the installers extender plugin.
+composer (next major):
+  before_script:
+    - !reference [composer, before_script]
+
 stylelint:
   variables:
     # Drupal core's own Yarn 4.9.1 would read the project .yarnrc.yml (Yarn >= 4.14 keys) too.
