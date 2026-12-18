@@ -17,12 +17,17 @@ media_header_scripts:
 local_video_header:
   js:
     js/video.media-header.local.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
 
 # Behaviors of Varbase media header for Youtube embedded video scripts.
 youtube_video_header:
   js:
     js/video.media-header.youtube.js: { weight: -1 }
   dependencies:
+    - core/jquery
+    - core/drupal
     - varbase_media/youtube_player
 
 # Behaviors of Varbase media header for vimeo embedded videos scripts.
@@ -30,4 +35,6 @@ vimeo_video_header:
   js:
     js/video.media-header.vimeo.js: { weight: -1 }
   dependencies:
+    - core/jquery
+    - core/drupal
     - varbase_media/vimeo_player
